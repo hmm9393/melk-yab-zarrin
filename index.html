@@ -291,7 +291,7 @@ function proxyPhotoUrl(url) {
   return url;
 }
 function renderPhotoStrip(images) {
-  const urls = Array.isArray(images) ? images.filter(x => typeof x === "string" && /^https:\/\//i.test(x)).slice(0, MAX_PHOTOS).map(proxyPhotoUrl) : [];
+  const urls = Array.isArray(images) ? images.filter(x => typeof x === "string" && (/^https:\/\//i.test(x) || x.startsWith("/sb/"))).slice(0, MAX_PHOTOS).map(proxyPhotoUrl) : [];
   if (!urls.length) return '<div class="photo empty">⌂</div>';
   return '<div class="photo">' + urls.map((url, i) => `<img src="${safe(url)}" alt="تصویر ${i+1} ملک" loading="lazy">`).join("") + '</div>';
 }
